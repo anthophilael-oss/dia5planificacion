@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DÍA 5 GRAN FINAL Y CELEBRACIÓN</title>
+    <!-- Tailwind CSS para diseño responsivo y estético -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2canvas para capturar y descargar la ficha completada como imagen PNG -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Google Fonts: Nunito con tipografía clara y amigable para Primaria -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Fondo festivo en tonos violeta / índigo suave para el Gran Final */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 50%, #fae8ff 100%);
+            min-height: 100vh;
+        }
+        /* Líneas de escritura tipo cuaderno */
+        .input-line {
+            border: none;
+            border-bottom: 3px dashed #7c3aed;
+            background-color: rgba(255, 255, 255, 0.88);
+            border-radius: 0.5rem 0.5rem 0 0;
+            padding: 0.25rem 0.75rem;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #4c1d95;
+            outline: none;
+            transition: all 0.2s;
+        }
+        .input-line:focus {
+            border-bottom: 3px solid #6d28d9;
+            background-color: #ffffff;
+            box-shadow: 0 4px 10px -2px rgba(124, 58, 237, 0.25);
+        }
+        /* Tarjeta seleccionada en violeta intenso */
+        .selected-card {
+            transform: scale(1.02);
+            border-color: #7c3aed !important;
+            background-color: #ede9fe !important;
+            box-shadow: 0 10px 15px -3px rgba(124, 58, 237, 0.25);
+        }
+        /* Animación de pulso cuando el micrófono está grabando */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .recording-active {
+            animation: pulse-ring 1.5s infinite;
+            background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 md:p-8 text-violet-950">
+
+    <!-- Notificación flotante -->
+    <div id="toast-msg" class="fixed top-5 right-5 z-50 hidden transform transition-all duration-300 bg-violet-700 text-white px-6 py-4 rounded-2xl shadow-2xl text-xl font-bold flex items-center gap-3 border-2 border-violet-300">
+        <span id="toast-icon">✨</span>
+        <span id="toast-text">Mensaje</span>
+    </div>
+
+    <!-- Contenedor Principal de la Ficha (Se captura completo al descargar) -->
+    <main id="ficha-capturable" class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl border-4 border-violet-400 overflow-hidden p-5 sm:p-8 md:p-10">
+        
+        <!-- ENCABEZADO -->
+        <header class="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white rounded-2xl p-6 sm:p-8 text-center shadow-lg mb-8">
+            <h1 class="text-2xl sm:text-4xl font-black tracking-wide mb-2 leading-tight">
+                DÍA 5: ¡GRAN FINAL Y CELEBRACIÓN!
+            </h1>
+            <p class="text-lg sm:text-2xl font-bold text-violet-50 bg-white/20 inline-block px-5 py-1.5 rounded-full">
+                Método Luna Lectora 5D | Primaria
+            </p>
+        </header>
+
+        <!-- DATOS DEL ESTUDIANTE -->
+        <section class="bg-violet-50 border-2 border-violet-300 rounded-2xl p-5 sm:p-6 mb-8 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center gap-4">
+                <div class="flex-1 flex flex-col sm:flex-row sm:items-center gap-2">
+                    <label for="nombre" class="text-xl sm:text-2xl font-extrabold text-violet-950 whitespace-nowrap">Mi nombre:</label>
+                    <input type="text" id="nombre" placeholder="Escribe tu nombre aquí..." class="input-line w-full">
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xl sm:text-2xl font-extrabold text-violet-950">Fecha:</span>
+                    <input type="text" id="fecha-dia" maxlength="2" placeholder="DD" class="input-line w-16 text-center">
+                    <span class="text-2xl font-black text-violet-700">/</span>
+                    <input type="text" id="fecha-mes" maxlength="2" placeholder="MM" class="input-line w-16 text-center">
+                    <span class="text-2xl font-black text-violet-700">/</span>
+                    <input type="text" id="fecha-anio" maxlength="4" placeholder="AAAA" class="input-line w-24 text-center">
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-1">
+                <label for="cuento-semana" class="text-xl sm:text-2xl font-extrabold text-violet-950 whitespace-nowrap">Cuento de la semana:</label>
+                <input type="text" id="cuento-semana" placeholder="Escribe el cuento de la semana..." class="input-line w-full">
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: ¿QUÉ VOY A LOGRAR EN EL DÍA 5? -->
+        <section class="bg-violet-50/80 border-2 border-violet-200 rounded-2xl p-5 sm:p-7 mb-8">
+            <h2 class="text-2xl sm:text-3xl font-black text-violet-900 mb-2">
+                🎯 1. ¿Qué voy a lograr en el Día 5?
+            </h2>
+            <p class="text-xl sm:text-2xl font-bold text-slate-700 mb-6">
+                Escucha a tu acompañante y marca tu meta para el día de hoy:
+            </p>
+
+            <div class="space-y-4">
+                <div onclick="toggleCheck('meta-0')" id="card-meta-0" class="bg-white border-4 border-violet-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer transition-all hover:border-violet-400">
+                    <div id="box-meta-0" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border-4 border-violet-500 bg-violet-50 flex items-center justify-center text-3xl font-black text-violet-700 shrink-0 select-none">
+                        [ ]
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                        Demostrar todo lo que aprendí sobre el cuento durante la semana.
+                    </span>
+                </div>
+
+                <div onclick="toggleCheck('meta-1')" id="card-meta-1" class="bg-white border-4 border-violet-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer transition-all hover:border-violet-400">
+                    <div id="box-meta-1" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border-4 border-violet-500 bg-violet-50 flex items-center justify-center text-3xl font-black text-violet-700 shrink-0 select-none">
+                        [ ]
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                        Realizar la fase de Comprension de luna respondiendo las preguntas y ordenando mapa.
+                    </span>
+                </div>
+
+                <div onclick="toggleCheck('meta-2')" id="card-meta-2" class="bg-white border-4 border-violet-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer transition-all hover:border-violet-400">
+                    <div id="box-meta-2" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border-4 border-violet-500 bg-violet-50 flex items-center justify-center text-3xl font-black text-violet-700 shrink-0 select-none">
+                        [ ]
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                        Completar mi tablero semanal y ganar mi insignia de Campeón Lector.
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: PREPARO MI MENTE Y MI ACTITUD DE CAMPEÓN -->
+        <section class="bg-purple-50/75 border-2 border-purple-300 rounded-2xl p-5 sm:p-7 mb-8">
+            <h2 class="text-2xl sm:text-3xl font-black text-violet-950 mb-2">
+                🎒 2. PREPARO MI MENTE Y MI ACTITUD DE CAMPEÓN
+            </h2>
+            <p class="text-xl sm:text-2xl font-bold text-slate-700 mb-6">
+                Marca con un check (✔️) cuando estés listo para el Gran Final:
+            </p>
+
+            <!-- Encabezados de actitud -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5 text-center">
+                <div class="bg-violet-100 border-2 border-violet-400 rounded-xl py-2.5 px-4 text-xl font-black text-violet-950">
+                    🧠 MI MEMORIA LECTORA
+                </div>
+                <div class="bg-violet-100 border-2 border-violet-400 rounded-xl py-2.5 px-4 text-xl font-black text-violet-950">
+                    🏆 MI AUTOESTIMA
+                </div>
+                <div class="bg-violet-100 border-2 border-violet-400 rounded-xl py-2.5 px-4 text-xl font-black text-violet-950">
+                    🤝 MI COMPROMISO
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div onclick="toggleCheck('act-0')" id="card-act-0" class="bg-white border-4 border-purple-300 rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer transition-all hover:border-violet-400">
+                    <div id="box-act-0" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border-4 border-violet-500 bg-violet-50 flex items-center justify-center text-3xl font-black text-violet-700 shrink-0 select-none">
+                        [ ]
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                        Lista para recordar lo aprendido de lunes a jueves.
+                    </span>
+                </div>
+
+                <div onclick="toggleCheck('act-1')" id="card-act-1" class="bg-white border-4 border-purple-300 rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer transition-all hover:border-violet-400">
+                    <div id="box-act-1" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border-4 border-violet-500 bg-violet-50 flex items-center justify-center text-3xl font-black text-violet-700 shrink-0 select-none">
+                        [ ]
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                        Lista para confiar en todo lo que ya sé del cuento.
+                    </span>
+                </div>
+
+                <div onclick="toggleCheck('act-2')" id="card-act-2" class="bg-white border-4 border-purple-300 rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer transition-all hover:border-violet-400">
+                    <div id="box-act-2" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border-4 border-violet-500 bg-violet-50 flex items-center justify-center text-3xl font-black text-violet-700 shrink-0 select-none">
+                        [ ]
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                        Listo para divertirme y aprender sin miedo.
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: ¿CÓMO RESOLVERÉ MI RETO HOY? -->
+        <section class="bg-violet-50/75 border-2 border-violet-200 rounded-2xl p-5 sm:p-7 mb-8">
+            <h2 class="text-2xl sm:text-3xl font-black text-violet-900 mb-2">
+                💡 3. ¿Cómo resolveré mi reto hoy?
+            </h2>
+            <p class="text-xl sm:text-2xl font-bold text-slate-700 mb-6">
+                Marca la superpotencia que vas a activar durante la sesión final:
+            </p>
+
+            <div class="space-y-4">
+                <div onclick="toggleCheck('est-0')" id="card-est-0" class="bg-white border-4 border-violet-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer transition-all hover:border-violet-400">
+                    <div id="box-est-0" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border-4 border-violet-500 bg-violet-50 flex items-center justify-center text-3xl font-black text-violet-700 shrink-0 select-none">
+                        [ ]
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                        Estrategia 1: Recordaré la película mental que armé el miércoles y el dibujo que pinté el jueves.
+                    </span>
+                </div>
+
+                <div onclick="toggleCheck('est-1')" id="card-est-1" class="bg-white border-4 border-violet-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer transition-all hover:border-violet-400">
+                    <div id="box-est-1" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border-4 border-violet-500 bg-violet-50 flex items-center justify-center text-3xl font-black text-violet-700 shrink-0 select-none">
+                        [ ]
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                        Estrategia 2: Leeré o escucharé las preguntas despacito antes de marcar mi respuesta.
+                    </span>
+                </div>
+
+                <div onclick="toggleCheck('est-2')" id="card-est-2" class="bg-white border-4 border-violet-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer transition-all hover:border-violet-400">
+                    <div id="box-est-2" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border-4 border-violet-500 bg-violet-50 flex items-center justify-center text-3xl font-black text-violet-700 shrink-0 select-none">
+                        [ ]
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                        Estrategia 3: Celebraré cada acierto y me apoyaré en las imágenes del cuento si dudo en alguna respuesta.
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: ¿QUÉ HARÉ SI NO ME ACUERDO DE UNA PARTE DEL CUENTO? -->
+        <section class="bg-purple-50/75 border-2 border-purple-300 rounded-2xl p-5 sm:p-7 mb-8">
+            <h2 class="text-2xl sm:text-3xl font-black text-violet-950 mb-2">
+                🛡️ 4. ¿Qué haré si no me acuerdo de una parte del cuento?
+            </h2>
+            <p class="text-xl sm:text-2xl font-bold text-slate-700 mb-6">
+                Si me surge una duda en alguna pregunta o juego, yo voy a... (Marca tu plan)
+            </p>
+
+            <div class="space-y-4">
+                <div onclick="toggleCheck('aux-0')" id="card-aux-0" class="bg-white border-4 border-purple-300 rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer transition-all hover:border-violet-400">
+                    <div id="box-aux-0" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border-4 border-violet-500 bg-violet-50 flex items-center justify-center text-3xl font-black text-violet-700 shrink-0 select-none">
+                        [ ]
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                        Volver a mirar las páginas de mi libro en papel para encontrar la pista.
+                    </span>
+                </div>
+
+                <div onclick="toggleCheck('aux-1')" id="card-aux-1" class="bg-white border-4 border-purple-300 rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer transition-all hover:border-violet-400">
+                    <div id="box-aux-1" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border-4 border-violet-500 bg-violet-50 flex items-center justify-center text-3xl font-black text-violet-700 shrink-0 select-none">
+                        [ ]
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                        Recordar el orden: qué pasó al inicio, en el nudo y al final del cuento.
+                    </span>
+                </div>
+
+                <div onclick="toggleCheck('aux-2')" id="card-aux-2" class="bg-white border-4 border-purple-300 rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-pointer transition-all hover:border-violet-400">
+                    <div id="box-aux-2" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border-4 border-violet-500 bg-violet-50 flex items-center justify-center text-3xl font-black text-violet-700 shrink-0 select-none">
+                        [ ]
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                        Pedir una pista (andamiaje) a mi mamá, papá o profe.
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: MI FIRMA DE ARRANQUE FINAL -->
+        <section class="bg-violet-50/80 border-2 border-violet-300 rounded-2xl p-5 sm:p-7 mb-8">
+            <h2 class="text-2xl sm:text-3xl font-black text-violet-900 mb-2">
+                🔥 5. MI FIRMA DE ARRANQUE FINAL
+            </h2>
+            <p class="text-xl sm:text-2xl font-bold text-slate-700 mb-6">
+                Marca cómo te sientes para la Gran Final y deja tu firma de superlector:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6">
+                <!-- Carita 1 -->
+                <button type="button" onclick="selectMood(0)" id="mood-0" class="mood-btn bg-white border-4 border-violet-200 rounded-2xl p-5 flex flex-col items-center justify-between gap-3 transition-all hover:border-violet-400 cursor-pointer">
+                    <span class="text-6xl sm:text-7xl transition-transform duration-300" id="mood-emoji-0">🏆</span>
+                    <span class="text-xl sm:text-2xl font-extrabold text-center text-slate-800">¡Listo para mi medalla de campeón!</span>
+                    <div class="mt-1 px-4 py-1 rounded-xl bg-violet-100 text-violet-900 font-black text-2xl tracking-widest" id="mood-mark-0">
+                        ( &nbsp;&nbsp; )
+                    </div>
+                </button>
+
+                <!-- Carita 2 -->
+                <button type="button" onclick="selectMood(1)" id="mood-1" class="mood-btn bg-white border-4 border-violet-200 rounded-2xl p-5 flex flex-col items-center justify-between gap-3 transition-all hover:border-violet-400 cursor-pointer">
+                    <span class="text-6xl sm:text-7xl transition-transform duration-300" id="mood-emoji-1">😃</span>
+                    <span class="text-xl sm:text-2xl font-extrabold text-center text-slate-800">¡Muy feliz de terminar mi semana!</span>
+                    <div class="mt-1 px-4 py-1 rounded-xl bg-violet-100 text-violet-900 font-black text-2xl tracking-widest" id="mood-mark-1">
+                        ( &nbsp;&nbsp; )
+                    </div>
+                </button>
+            </div>
+
+            <!-- Recuadro para firma, garabato o huellita (con soporte táctil/ratón y voz/texto) -->
+            <div class="bg-white border-4 border-violet-400 rounded-2xl p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <label for="firma-texto" class="text-xl sm:text-2xl font-black text-violet-950">
+                        Mi firma o huellita lectora de Campeón: ✍️
+                    </label>
+                    <button type="button" onclick="clearSignatureCanvas()" data-html2canvas-ignore="true" class="bg-violet-100 hover:bg-violet-200 text-violet-950 font-extrabold text-base sm:text-lg px-4 py-2 rounded-xl transition-all cursor-pointer border-2 border-violet-300">
+                        Limpiar garabato
+                    </button>
+                </div>
+
+                <!-- Lienzo interactivo para garabato, firma o huellita -->
+                <div class="mb-4">
+                    <canvas id="firma-canvas" class="w-full h-40 sm:h-44 bg-violet-50/50 border-2 border-dashed border-violet-400 rounded-xl cursor-crosshair touch-none"></canvas>
+                </div>
+
+                <!-- Campo complementario para escribir nombre/firma o dictar -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <input type="text" id="firma-texto" placeholder="O escribe tu firma o nombre de superlector aquí..." class="input-line flex-1">
+                    <button type="button" onclick="toggleVoiceRecording()" id="mic-btn" data-html2canvas-ignore="true" class="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-black text-lg px-5 py-3 rounded-xl shadow transition-all flex items-center justify-center gap-2 cursor-pointer border-2 border-violet-300 shrink-0">
+                        <span id="mic-icon" class="text-2xl">🎙️</span>
+                        <span id="mic-text">Dictar firma</span>
+                    </button>
+                </div>
+                <p id="mic-status" data-html2canvas-ignore="true" class="text-center text-base font-extrabold text-violet-800 mt-2 min-h-[1.5rem]"></p>
+            </div>
+        </section>
+
+        <!-- GUÍA DE APLICACIÓN RÁPIDA PARA EL ACOMPAÑANTE (2 MINUTOS) -->
+        <section class="bg-gradient-to-br from-violet-50 to-purple-100 border-4 border-violet-400 rounded-2xl p-6 sm:p-8 mb-4">
+            <h2 class="text-2xl sm:text-3xl font-black text-violet-950 mb-4">
+                💡 Guía de aplicación rápida para el Acompañante (2 minutos)
+            </h2>
+            <ol class="list-decimal list-inside space-y-3 text-lg sm:text-xl font-bold text-slate-800 leading-relaxed">
+                <li>
+                    <span class="font-black text-violet-950">Motivación inicial (30 segundos):</span> Dile al niño: "¡Hoy es viernes! Llegamos al Gran Final del Método Luna Lectora 5D. Esto no es un examen; es la fiesta de todo lo que tu cerebro aprendió esta semana. ¿Estás listo para completar tu tablero?".
+                </li>
+                <li>
+                    <span class="font-black text-violet-950">Revisión del plan:</span> Permite que el niño elija sus estrategias con total confianza (reforzando la autoeficacia y reduciendo el filtro afectivo).
+                </li>
+                <li>
+                    <span class="font-black text-violet-950">Paso al reto y celebración:</span> Apenas firme la ficha, pasen de inmediato al reto de comprensión, peguen la insignia de logro y cierren con un fuerte abrazo de felicitación.
+                </li>
+            </ol>
+        </section>
+
+    </main>
+
+    <!-- BOTÓN PARA DESCARGAR RESPUESTAS DADAS -->
+    <div class="max-w-4xl mx-auto mt-8 mb-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button type="button" onclick="downloadFicha()" id="download-btn" class="w-full sm:w-auto bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-black text-2xl sm:text-3xl px-8 py-5 rounded-3xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-3 cursor-pointer border-4 border-violet-300">
+            <span>📥</span>
+            <span>Descargar mis respuestas</span>
+        </button>
+    </div>
+
+    <script>
+        // Muestra una notificación flotante temporal en pantalla
+        function showToast(icon, text) {
+            const toast = document.getElementById('toast-msg');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-text').textContent = text;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Alterna check (✔️) para metas, actitud, estrategias y plan de auxilio
+        const checkStates = {};
+        function toggleCheck(id) {
+            checkStates[id] = !checkStates[id];
+            const box = document.getElementById(`box-${id}`);
+            const card = document.getElementById(`card-${id}`);
+            if (checkStates[id]) {
+                box.textContent = '✔️';
+                card.classList.add('selected-card');
+            } else {
+                box.textContent = '[ ]';
+                card.classList.remove('selected-card');
+            }
+        }
+
+        // Sección 5: Selecciona carita de arranque
+        function selectMood(index) {
+            for (let i = 0; i < 2; i++) {
+                const btn = document.getElementById(`mood-${i}`);
+                const mark = document.getElementById(`mood-mark-${i}`);
+                const emoji = document.getElementById(`mood-emoji-${i}`);
+                if (i === index) {
+                    btn.classList.add('selected-card');
+                    mark.innerHTML = '( ✔️ )';
+                    mark.classList.replace('bg-violet-100', 'bg-violet-700');
+                    mark.classList.replace('text-violet-900', 'text-white');
+                    emoji.classList.add('scale-125');
+                } else {
+                    btn.classList.remove('selected-card');
+                    mark.innerHTML = '( &nbsp;&nbsp; )';
+                    mark.classList.replace('bg-violet-700', 'bg-violet-100');
+                    mark.classList.replace('text-white', 'text-violet-900');
+                    emoji.classList.remove('scale-125');
+                }
+            }
+        }
+
+        // Lienzo interactivo para firma, garabato o huellita
+        const canvas = document.getElementById('firma-canvas');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+                let tempCanvas = null;
+                if (canvas.width > 0 && canvas.height > 0) {
+                    tempCanvas = document.createElement('canvas');
+                    tempCanvas.width = canvas.width;
+                    tempCanvas.height = canvas.height;
+                    tempCanvas.getContext('2d').drawImage(canvas, 0, 0);
+                }
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+                if (tempCanvas) {
+                    ctx.drawImage(tempCanvas, 0, 0);
+                }
+            }
+            ctx.strokeStyle = '#4c1d95';
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+        }
+        window.addEventListener('load', resizeCanvas);
+        window.addEventListener('resize', resizeCanvas);
+
+        function getCanvasPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function startDrawing(e) {
+            e.preventDefault();
+            drawing = true;
+            const pos = getCanvasPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function drawMove(e) {
+            if (!drawing) return;
+            e.preventDefault();
+            const pos = getCanvasPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function stopDrawing(e) {
+            if (!drawing) return;
+            e.preventDefault();
+            drawing = false;
+            ctx.closePath();
+        }
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', drawMove);
+        window.addEventListener('mouseup', stopDrawing);
+
+        canvas.addEventListener('touchstart', startDrawing, { passive: false });
+        canvas.addEventListener('touchmove', drawMove, { passive: false });
+        window.addEventListener('touchend', stopDrawing);
+
+        function clearSignatureCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            showToast('✍️', 'Garabato limpiado');
+        }
+
+        // Reconocimiento de voz con Web Speech API para dictar firma/nombre
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null;
+        let isRecording = false;
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'es-ES';
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                isRecording = true;
+                const micBtn = document.getElementById('mic-btn');
+                const micIcon = document.getElementById('mic-icon');
+                const micText = document.getElementById('mic-text');
+                const micStatus = document.getElementById('mic-status');
+
+                micBtn.classList.add('recording-active');
+                micIcon.textContent = '⏹️';
+                micText.textContent = 'Escuchando...';
+                micStatus.textContent = '¡Habla ahora! Di tu nombre o firma...';
+            };
+
+            recognition.onresult = (event) => {
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                const cleanText = transcript.replace(/\.$/, '').trim();
+                if (cleanText.length > 0) {
+                    document.getElementById('firma-texto').value = cleanText;
+                }
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Error de reconocimiento de voz:', event.error);
+                const micStatus = document.getElementById('mic-status');
+                if (event.error === 'not-allowed') {
+                    micStatus.textContent = 'Permite el micrófono o escribe tu firma en el recuadro.';
+                } else if (event.error === 'no-speech') {
+                    micStatus.textContent = 'No escuché ningún sonido. Intenta de nuevo.';
+                } else {
+                    micStatus.textContent = 'Puedes escribir tu firma directamente en el recuadro.';
+                }
+                resetMicUI();
+            };
+
+            recognition.onend = () => {
+                resetMicUI();
+                const currentVal = document.getElementById('firma-texto').value.trim();
+                if (currentVal) {
+                    document.getElementById('mic-status').textContent = '¡Firma guardada en el recuadro!';
+                    showToast('🎙️', '¡Listo! Tu dictado se escribió');
+                }
+            };
+        }
+
+        function resetMicUI() {
+            isRecording = false;
+            const micBtn = document.getElementById('mic-btn');
+            const micIcon = document.getElementById('mic-icon');
+            const micText = document.getElementById('mic-text');
+            micBtn.classList.remove('recording-active');
+            micIcon.textContent = '🎙️';
+            micText.textContent = 'Dictar firma';
+        }
+
+        function toggleVoiceRecording() {
+            if (!recognition) {
+                document.getElementById('mic-status').textContent = 'Tu navegador no soporta dictado por voz. Escribe tu firma directamente.';
+                document.getElementById('firma-texto').focus();
+                return;
+            }
+
+            if (isRecording) {
+                recognition.stop();
+            } else {
+                try {
+                    recognition.start();
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+        }
+
+        // Descarga toda la ficha completada como imagen PNG
+        async function downloadFicha() {
+            const btn = document.getElementById('download-btn');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span><span>Preparando tu ficha...</span>';
+
+            try {
+                const fichaElement = document.getElementById('ficha-capturable');
+                const nombreAlumno = document.getElementById('nombre').value.trim();
+                const fileName = nombreAlumno 
+                    ? `Plan_Lector_Dia5_${nombreAlumno.replace(/\s+/g, '_')}.png` 
+                    : 'Plan_Lector_Dia5_Gran_Final_y_Celebracion.png';
+
+                const canvasResult = await html2canvas(fichaElement, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#ffffff',
+                    logging: false
+                });
+
+                const link = document.createElement('a');
+                link.download = fileName;
+                link.href = canvasResult.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showToast('🎉', '¡Tu plan lector se descargó con éxito!');
+            } catch (error) {
+                console.error('Error al descargar:', error);
+                showToast('⚠️', 'Hubo un problema al generar la imagen.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+            }
+        }
+    </script>
+</body>
+</html>
